@@ -1,0 +1,39 @@
+digraph DFD {
+    rankdir=LR;
+    node [fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=8];
+
+    User [shape=box, style=filled, fillcolor="#E8E6E1"];
+
+    P1 [shape=circle, style=filled, fillcolor="#FFF3D6", label="1.0\nAuthenticate"];
+    P2 [shape=circle, style=filled, fillcolor="#FFF3D6", label="2.0\nManage\nProjects"];
+    P3 [shape=circle, style=filled, fillcolor="#FFF3D6", label="3.0\nUpload &\nStore Images"];
+    P4 [shape=circle, style=filled, fillcolor="#FFF3D6", label="4.0\nAI Progress\nAnalysis"];
+    P5 [shape=circle, style=filled, fillcolor="#FFF3D6", label="5.0\nDelay\nPrediction"];
+    P6 [shape=circle, style=filled, fillcolor="#FFF3D6", label="6.0\nGenerate\nReports"];
+    P7 [shape=circle, style=filled, fillcolor="#FFF3D6", label="7.0\nNotify\nUsers"];
+
+    DS1 [shape=box, peripheries=1, style="filled", fillcolor="#EFF6FF", label="D1 Users"];
+    DS2 [shape=box, style="filled", fillcolor="#EFF6FF", label="D2 Projects"];
+    DS3 [shape=box, style="filled", fillcolor="#EFF6FF", label="D3 Images"];
+    DS4 [shape=box, style="filled", fillcolor="#EFF6FF", label="D4 Progress"];
+    DS5 [shape=box, style="filled", fillcolor="#EFF6FF", label="D5 Schedules"];
+    DS6 [shape=box, style="filled", fillcolor="#EFF6FF", label="D6 Reports"];
+    DS7 [shape=box, style="filled", fillcolor="#EFF6FF", label="D7 Notifications"];
+
+    User -> P1 -> DS1 [dir=both];
+    User -> P2 -> DS2 [dir=both];
+    User -> P3 -> DS3 [dir=both];
+    P3 -> P4;
+    P4 -> DS3 [dir=both];
+    P4 -> DS4 [dir=both];
+    P4 -> P5;
+    P5 -> DS5 [dir=both];
+    P5 -> DS2;
+    P5 -> P7;
+    User -> P6;
+    P6 -> DS4; P6 -> DS2; P6 -> DS6 [dir=both];
+    P6 -> User;
+    P7 -> DS7 [dir=both];
+    P7 -> User;
+}

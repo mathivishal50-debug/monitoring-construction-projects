@@ -1,0 +1,7 @@
+flowchart TB
+    subgraph L0["Level 0 — Context Diagram"]
+        User0((User: Admin /<br/>Engineer / Supervisor))
+        Sys0[BuildTrack<br/>Construction Monitoring System]
+        User0 -->|Images, project data, credentials| Sys0
+        Sys0 -->|Dashboards, reports, notifications| User0
+    end

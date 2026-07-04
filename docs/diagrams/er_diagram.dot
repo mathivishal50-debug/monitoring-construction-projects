@@ -1,0 +1,87 @@
+digraph ER {
+    rankdir=LR;
+    node [shape=plaintext, fontname="Helvetica"];
+    edge [fontname="Helvetica", fontsize=10];
+
+    USERS [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#EFF6FF">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>USERS</b></font></td></tr>
+        <tr><td align="left">PK user_id</td></tr>
+        <tr><td align="left">full_name</td></tr>
+        <tr><td align="left">email</td></tr>
+        <tr><td align="left">role</td></tr>
+      </table>>];
+
+    ENGINEERS [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#EFF6FF">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>ENGINEERS</b></font></td></tr>
+        <tr><td align="left">PK engineer_id</td></tr>
+        <tr><td align="left">FK user_id</td></tr>
+        <tr><td align="left">specialization</td></tr>
+      </table>>];
+
+    PROJECTS [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#FFF7ED">
+        <tr><td bgcolor="#D98A0F"><font color="white"><b>PROJECTS</b></font></td></tr>
+        <tr><td align="left">PK project_id</td></tr>
+        <tr><td align="left">name</td></tr>
+        <tr><td align="left">FK created_by</td></tr>
+        <tr><td align="left">status</td></tr>
+      </table>>];
+
+    SCHEDULES [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#EFF6FF">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>SCHEDULES</b></font></td></tr>
+        <tr><td align="left">PK schedule_id</td></tr>
+        <tr><td align="left">FK project_id</td></tr>
+        <tr><td align="left">planned_progress_pct</td></tr>
+      </table>>];
+
+    IMAGES [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#EFF6FF">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>IMAGES</b></font></td></tr>
+        <tr><td align="left">PK image_id</td></tr>
+        <tr><td align="left">FK project_id</td></tr>
+        <tr><td align="left">source</td></tr>
+        <tr><td align="left">captured_date</td></tr>
+      </table>>];
+
+    PROGRESS [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#FFF7ED">
+        <tr><td bgcolor="#D98A0F"><font color="white"><b>PROGRESS</b></font></td></tr>
+        <tr><td align="left">PK progress_id</td></tr>
+        <tr><td align="left">FK project_id</td></tr>
+        <tr><td align="left">FK current_image_id</td></tr>
+        <tr><td align="left">FK previous_image_id</td></tr>
+        <tr><td align="left">progress_pct</td></tr>
+        <tr><td align="left">detected_elements</td></tr>
+      </table>>];
+
+    REPORTS [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#EFF6FF">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>REPORTS</b></font></td></tr>
+        <tr><td align="left">PK report_id</td></tr>
+        <tr><td align="left">FK project_id</td></tr>
+        <tr><td align="left">file_path</td></tr>
+      </table>>];
+
+    NOTIFICATIONS [label=<
+      <table border="1" cellborder="0" cellspacing="0" bgcolor="#EFF6FF">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>NOTIFICATIONS</b></font></td></tr>
+        <tr><td align="left">PK notification_id</td></tr>
+        <tr><td align="left">FK user_id</td></tr>
+        <tr><td align="left">type</td></tr>
+      </table>>];
+
+    USERS -> PROJECTS [label="creates  1:N"];
+    USERS -> ENGINEERS [label="1:1"];
+    USERS -> IMAGES [label="uploads  1:N"];
+    USERS -> REPORTS [label="generates  1:N"];
+    USERS -> NOTIFICATIONS [label="receives  1:N"];
+    PROJECTS -> IMAGES [label="contains  1:N"];
+    PROJECTS -> SCHEDULES [label="has  1:N"];
+    PROJECTS -> PROGRESS [label="tracks  1:N"];
+    PROJECTS -> REPORTS [label="has  1:N"];
+    IMAGES -> PROGRESS [label="analyzed in  1:N"];
+    ENGINEERS -> PROJECTS [label="assigned  N:M", dir=both];
+}

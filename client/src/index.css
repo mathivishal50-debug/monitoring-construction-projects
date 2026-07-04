@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: #E8E6E1;
+  background-color: #0B1220;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.blueprint-bg {
+  background-color: #0B1220;
+  background-image:
+    linear-gradient(rgba(127,168,201,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127,168,201,0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glass-card {
+  background: rgba(24, 38, 64, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(127, 168, 201, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+.dimension-line {
+  position: relative;
+}
+.dimension-line::before,
+.dimension-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid rgba(245, 166, 35, 0.6);
+  border-right: 1.5px solid rgba(245, 166, 35, 0.6);
+}
+
+::selection {
+  background: rgba(245, 166, 35, 0.35);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #F5A623;
+  outline-offset: 2px;
+}

@@ -1,0 +1,31 @@
+digraph Sequence {
+    rankdir=TB;
+    node [shape=plaintext, fontname="Helvetica", fontsize=10];
+    ranksep=0.4;
+
+    label="Sequence: Image Upload -> AI Progress Analysis";
+    labelloc=t;
+    fontsize=14;
+
+    a [label="Supervisor"];
+    b [label="React Frontend"];
+    c [label="Flask API"];
+    d [label="OpenCV Engine"];
+    e [label="YOLOv8 Detector"];
+    f [label="MySQL"];
+
+    { rank=same; a; b; c; d; e; f; }
+
+    a -> b [label="1. Select & upload image"];
+    b -> c [label="2. POST /images/upload"];
+    c -> f [label="3. INSERT images"];
+    b -> c [label="4. POST /progress/analyze"];
+    c -> f [label="5. Fetch previous image"];
+    c -> e [label="6. detect_elements()"];
+    c -> d [label="7. compare_images()"];
+    d -> d [label="8. Align + SSIM diff"];
+    c -> f [label="9. Check schedule milestone"];
+    c -> f [label="10. INSERT progress\n(+ notification if delayed)"];
+    c -> b [label="11. Return progress record"];
+    b -> a [label="12. Show updated % + chart"];
+}

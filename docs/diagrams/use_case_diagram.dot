@@ -1,0 +1,37 @@
+digraph UseCase {
+    rankdir=LR;
+    node [fontname="Helvetica"];
+    edge [fontname="Helvetica", fontsize=9];
+
+    Admin [shape=none, label="Admin", image=""];
+    Engineer [shape=none];
+    Supervisor [shape=none];
+
+    subgraph cluster_system {
+        label="BuildTrack System";
+        style=rounded;
+        color="#4A7FA7";
+        fontname="Helvetica";
+        node [shape=ellipse, style=filled, fillcolor="#EFF6FF", fontsize=10];
+
+        UC1 [label="Login"];
+        UC2 [label="Manage Users"];
+        UC3 [label="Create / Edit Project"];
+        UC4 [label="Assign Engineer"];
+        UC5 [label="Upload Site Image"];
+        UC6 [label="Run AI Progress\nAnalysis"];
+        UC7 [label="View Dashboard"];
+        UC8 [label="View Progress\nTimeline"];
+        UC9 [label="Generate PDF\nReport"];
+        UC10 [label="Receive Delay\nNotification"];
+        UC11 [label="Before/After\nComparison"];
+    }
+
+    Admin -> UC1; Admin -> UC2; Admin -> UC3; Admin -> UC4; Admin -> UC7; Admin -> UC9;
+    Engineer -> UC1; Engineer -> UC3; Engineer -> UC4; Engineer -> UC5;
+    Engineer -> UC6; Engineer -> UC7; Engineer -> UC8; Engineer -> UC9;
+    Engineer -> UC10; Engineer -> UC11;
+    Supervisor -> UC1; Supervisor -> UC5; Supervisor -> UC7; Supervisor -> UC8;
+    Supervisor -> UC10; Supervisor -> UC11;
+    UC5 -> UC6 [style=dashed, label="<<includes>>"];
+}

@@ -1,0 +1,75 @@
+digraph Class {
+    rankdir=TB;
+    node [shape=none, fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    User [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>User</b></font></td></tr>
+        <tr><td align="left">+user_id: int</td></tr>
+        <tr><td align="left">+full_name: string</td></tr>
+        <tr><td align="left">+role: Role</td></tr>
+        <tr><td align="left">+login()</td></tr>
+      </table>>];
+
+    Engineer [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>Engineer</b></font></td></tr>
+        <tr><td align="left">+engineer_id: int</td></tr>
+        <tr><td align="left">+specialization: string</td></tr>
+      </table>>];
+
+    Project [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#D98A0F"><font color="white"><b>Project</b></font></td></tr>
+        <tr><td align="left">+project_id: int</td></tr>
+        <tr><td align="left">+status: Status</td></tr>
+        <tr><td align="left">+createProject()</td></tr>
+        <tr><td align="left">+assignEngineer()</td></tr>
+      </table>>];
+
+    Image [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>Image</b></font></td></tr>
+        <tr><td align="left">+image_id: int</td></tr>
+        <tr><td align="left">+source: Source</td></tr>
+        <tr><td align="left">+compress()</td></tr>
+      </table>>];
+
+    Progress [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#D98A0F"><font color="white"><b>Progress</b></font></td></tr>
+        <tr><td align="left">+progress_pct: float</td></tr>
+        <tr><td align="left">+detected_elements: json</td></tr>
+      </table>>];
+
+    ProgressCompareEngine [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#3A6389"><font color="white"><b>ProgressCompareEngine</b></font></td></tr>
+        <tr><td align="left">+alignImages()</td></tr>
+        <tr><td align="left">+computeSSIM()</td></tr>
+        <tr><td align="left">+compareImages()</td></tr>
+      </table>>];
+
+    YoloDetector [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#3A6389"><font color="white"><b>YoloDetector</b></font></td></tr>
+        <tr><td align="left">+detectElements()</td></tr>
+      </table>>];
+
+    Report [label=<
+      <table border="1" cellborder="1" cellspacing="0">
+        <tr><td bgcolor="#1f2937"><font color="white"><b>Report</b></font></td></tr>
+        <tr><td align="left">+file_path: string</td></tr>
+        <tr><td align="left">+generatePdf()</td></tr>
+      </table>>];
+
+    User -> Engineer [label="1..1", arrowhead=none];
+    User -> Project [label="1..*  creates", arrowhead=vee];
+    Project -> Image [label="1..*  contains", arrowhead=vee];
+    Project -> Progress [label="1..*  tracks", arrowhead=vee];
+    Project -> Report [label="1..*  has", arrowhead=vee];
+    Image -> Progress [label="1..*  analyzed in", arrowhead=vee];
+    Progress -> ProgressCompareEngine [label="uses", style=dashed, arrowhead=vee];
+    Progress -> YoloDetector [label="uses", style=dashed, arrowhead=vee];
+}

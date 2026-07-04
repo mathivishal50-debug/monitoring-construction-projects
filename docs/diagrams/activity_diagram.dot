@@ -1,0 +1,33 @@
+digraph Activity {
+    node [fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    start [shape=circle, style=filled, fillcolor=black, width=0.2, label=""];
+    endnode [shape=doublecircle, style=filled, fillcolor=black, width=0.2, label=""];
+
+    A [shape=box, style=rounded, label="Capture site image"];
+    B [shape=box, style=rounded, label="Upload image to project"];
+    C [shape=diamond, style=filled, fillcolor="#FFF3D6", label="First image\nfor project?"];
+    D [shape=box, style=rounded, label="Store as baseline\nprogress = 5%"];
+    E [shape=box, style=rounded, label="Fetch most recent\nprevious image"];
+    F [shape=box, style=rounded, label="Align images\n(ORB + homography)"];
+    G [shape=box, style=rounded, label="Compute SSIM diff"];
+    H [shape=box, style=rounded, label="Threshold + find\nchanged regions"];
+    I [shape=box, style=rounded, label="Run YOLOv8 detection"];
+    J [shape=box, style=rounded, label="Combine signals ->\nprogress %"];
+    K [shape=diamond, style=filled, fillcolor="#FFF3D6", label="Below planned\nmilestone?"];
+    L [shape=box, style=rounded, label="Mark project DELAYED"];
+    M [shape=box, style=rounded, label="Create delay\nnotification"];
+    O [shape=box, style=rounded, label="Save progress record\n+ diff image"];
+    P [shape=box, style=rounded, label="Update dashboard\n+ timeline chart"];
+
+    start -> A -> B -> C;
+    C -> D [label="Yes"];
+    C -> E [label="No"];
+    E -> F -> G -> H -> I -> J -> K;
+    K -> L [label="Yes"];
+    L -> M -> O;
+    K -> O [label="No"];
+    D -> O;
+    O -> P -> endnode;
+}
